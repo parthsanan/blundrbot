@@ -17,7 +17,6 @@ Sharpen your tactical awareness by solving chess puzzles where the goal is to fi
 ### Prerequisites
 
 - Node.js
-- Python 3.7+
 - npm or yarn
 
 ### Installation
@@ -31,35 +30,21 @@ Sharpen your tactical awareness by solving chess puzzles where the goal is to fi
    npm install
    ```
 
-3. Set up the backend:
-
-   ```bash
-   cd server
-   pip install -r requirements.txt
-   ```
-
 ### Running the Application
 
-1. Start the backend server:
-
-   ```bash
-   cd server
-   python -m uvicorn app:app --host 0.0.0.0 --port 8000 --reload
-   ```
-
-2. Start the frontend development server:
+1. Start the development server:
 
    ```bash
    cd client
-   npm start
+   npm run dev
    ```
 
-3. Open your browser and navigate to `http://localhost:3000`
+2. Open your browser and navigate to `http://localhost:3000`
 
 ## Project Structure
 
-- `/client` - Frontend React application
-- `/server` - FastAPI backend service
+- `/client` - React application, including the bot (`src/lib/worstMove.js`)
+- `/server` - Old FastAPI version of the bot, no longer used by the site
 
 ## Contributing
 

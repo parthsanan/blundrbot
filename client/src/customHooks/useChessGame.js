@@ -1,6 +1,6 @@
 import { useState, useRef } from "react";
 import { Chess } from "chess.js";
-import { makeBlunderMove } from "../lib/api";
+import { getWorstMove } from "../lib/worstMove";
 
 const INITIAL_FEN = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
 const BOT_MOVE_HISTORY_LENGTH = 5; // Number of recent bot moves to track
@@ -31,7 +31,7 @@ export const useChessGame = () => {
   };
 
   // Start a new game with the chosen color
-  const startGame = async (playerColor) => {
+  const startGame = (playerColor) => {
     game.current = new Chess(INITIAL_FEN);
     setBotMoveHistory([]); // Reset history on new game
     setState({
@@ -44,8 +44,7 @@ export const useChessGame = () => {
     // If player chose black, bot goes first
     if (playerColor === "black") {
       try {
-        const response = await makeBlunderMove(INITIAL_FEN, []);
-        const botMove = response.data.move;
+        const botMove = getWorstMove(INITIAL_FEN);
         if (botMove) {
           game.current.move(botMove);
           setBotMoveHistory([botMove]);
@@ -77,11 +76,7 @@ export const useChessGame = () => {
       }
 
       // Get bot's move
-      const response = await makeBlunderMove(
-        game.current.fen(),
-        botMoveHistory
-      );
-      const botMove = response.data.move;
+      const botMove = getWorstMove(game.current.fen(), botMoveHistory);
 
       // delay before bot move is played for better UX
       const botThinkingTime = 200; // 200ms
